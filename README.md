@@ -11,6 +11,16 @@
 </p>
 
 <p align="center">
+  <a href="https://annoris.github.io/veyra/">
+    <img src="https://img.shields.io/badge/Live%20Demo-Launch%20Interactive%20Preview-7C3AED?style=for-the-badge&logo=githubpages&logoColor=white" alt="Live Demo" />
+  </a>
+</p>
+
+<p align="center">
+  <strong><a href="https://annoris.github.io/veyra/">🚀 Launch Live Interactive Demo → https://annoris.github.io/veyra/</a></strong>
+</p>
+
+<p align="center">
   <img src="https://img.shields.io/badge/Next.js-15-000000?style=flat-square&logo=nextdotjs&logoColor=white" alt="Next.js 15" />
   <img src="https://img.shields.io/badge/React-19-149ECA?style=flat-square&logo=react&logoColor=white" alt="React 19" />
   <img src="https://img.shields.io/badge/TypeScript-5-3178C6?style=flat-square&logo=typescript&logoColor=white" alt="TypeScript 5" />
@@ -22,6 +32,7 @@
 </p>
 
 <p align="center">
+  <a href="https://annoris.github.io/veyra/">Live Demo</a> ·
   <a href="#demo-access--login-credentials">Demo Access</a> ·
   <a href="#core-features--capabilities">Features</a> ·
   <a href="#architecture-overview">Architecture</a> ·
@@ -39,20 +50,21 @@
 
 ## Demo Access & Login Credentials
 
-Reviewers and evaluators can sign directly into a pre-seeded product workspace using the local demo launcher (`npm run demo:local`) to explore Veyra from the inside—complete with **6 team members**, **3 teamspaces**, **4 projects with milestones**, **7 relational databases**, a **ticket backlog with cycles & labels**, **chat threads**, **comments**, **version history**, and **shared views**.
+Explore Veyra from the inside right now—no installation required! Open the live interactive preview directly in your browser at **[https://annoris.github.io/veyra/](https://annoris.github.io/veyra/)** and sign in with the credentials below, or run the full local demo launcher (`npm run demo:local`) in the self-hosted edition to explore the pre-seeded product workspace complete with **6 team members**, **3 teamspaces**, **4 projects with milestones**, **7 relational databases**, a **ticket backlog with cycles & labels**, **chat threads**, **comments**, **version history**, and **shared views**.
 
 ### Primary Demo Owner Account
 
 | Field | Value |
 | :--- | :--- |
+| **Live Interactive Demo** | **[https://annoris.github.io/veyra/](https://annoris.github.io/veyra/)** |
 | **Email** | `demo@veyra.local` |
 | **Password** | `password123` |
 | **Role** | **Workspace Owner** (`Demo Workspace`) |
 
 > [!TIP]
-> **Zero-Docker Startup:**
-> - Run `npm run demo:local` to start Veyra with the full seeded **Demo Workspace** automatically—no Docker and no manual `.env` file required.
-> - Run `npm run dev:local` to start a clean, blank workspace with an embedded PostgreSQL database and auto-generated session secret persisted in `.data/local/`.
+> **Two Ways to Explore:**
+> - **Instant Browser Preview:** Visit **[https://annoris.github.io/veyra/](https://annoris.github.io/veyra/)** and sign in with `demo@veyra.local` / `password123` to test the workspace immediately.
+> - **Zero-Docker Local Startup:** Run `npm run demo:local` to start Veyra locally with the full seeded **Demo Workspace** automatically (no Docker and no manual `.env` file required), or `npm run dev:local` for a clean, blank workspace backed by embedded PostgreSQL persisted in `.data/local/`.
 
 ### Additional Seeded Accounts (RBAC & Collaboration Testing)
 
@@ -186,11 +198,12 @@ This GitHub repository (`annoris/veyra`) intentionally publishes a **curated pub
 
 | Included in This Public Showcase | Maintained in the Full Self-Hosted Edition |
 | :--- | :--- |
-| Complete product & technical documentation (`README.md`, `ARCHITECTURE.md`) | Full Next.js 15 application source (`src/app/`, `src/components/`, `src/server/`) |
-| Full relational data model ([`prisma/schema.prisma`](prisma/schema.prisma)) | Complete 820-file Vitest & Playwright test suites (`e2e/`, `*.test.ts`) |
-| Environment & deployment templates (`.env.example`, Docker specs) | Desktop Tauri 2 shell (`src-tauri/`) & local runner scripts |
-| Official Veyra SVG brand assets (`public/brand/`) | Custom internal automation, AI provider & enterprise SSO modules |
-| License, authorship & attribution metadata (`LICENSE`, `AUTHORS.md`) | Internal build, audit & release pipelines |
+| Live interactive GitHub Pages preview (`site/`) & deployment workflow (`.github/workflows/pages.yml`) | Full Next.js 15 application source (`src/app/`, `src/components/`, `src/server/`) |
+| Complete product & technical documentation (`README.md`, `ARCHITECTURE.md`) | Complete 820-file Vitest & Playwright test suites (`e2e/`, `*.test.ts`) |
+| Full relational data model ([`prisma/schema.prisma`](prisma/schema.prisma)) | Desktop Tauri 2 shell (`src-tauri/`) & local runner scripts |
+| Environment & deployment templates (`.env.example`, Docker specs) | Custom internal automation, AI provider & enterprise SSO modules |
+| Official Veyra SVG brand assets (`public/brand/`) | Internal build, audit & release pipelines |
+| License, authorship & attribution metadata (`LICENSE`, `AUTHORS.md`) | Production deployment & release automation |
 
 ---
 

@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Veyra — Interactive Workspace Demo</title>
+  <meta name="description" content="Give your next big idea a place to grow. Explore Veyra's block editor, relational databases, and projects workspace." />
+  <link rel="icon" type="image/svg+xml" href="brand/veyra-mark.svg" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- ====================================================================
+       LANDING & SIGN-IN VIEW
+       ==================================================================== -->
+  <div id="landing-view" class="landing-shell">
+    <header class="landing-header">
+      <a href="#top" class="wordmark-wrap" aria-label="Veyra Home">
+        <span class="wordmark-img-pill">
+          <img src="brand/veyra-wordmark.svg" alt="Veyra" class="wordmark-img" />
+        </span>
+      </a>
+      <div class="landing-controls">
+        <button id="landing-accent-btn" class="btn btn-secondary btn-sm" type="button" title="Switch Violet or Mint accent">
+          <span class="accent-swatch"></span>
+          <span class="accent-label">Violet</span>
+        </button>
+        <button id="landing-theme-btn" class="btn btn-secondary btn-sm" type="button" title="Toggle Light or Dark theme">
+          <svg class="svg-icon svg-icon-sm" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>
+          </svg>
+          <span class="theme-label">Dark</span>
+        </button>
+      </div>
+    </header>
+
+    <main class="landing-main">
+      <section>
+        <div class="hero-badge">
+          <span class="hero-badge-dot"></span>
+          <span>Interactive Workspace Preview</span>
+        </div>
+        <h1 class="hero-title">
+          Give your next big idea a <span>place to grow.</span>
+        </h1>
+        <p class="hero-subtitle">
+          Docs, relational databases, and project milestones in one calm, keyboard-first workspace. Sign in to explore the live interactive demo — edits persist locally in your browser session.
+        </p>
+
+        <div class="hero-features">
+          <div class="hero-feature-card">
+            <div class="hero-feature-icon">
+              <svg class="svg-icon" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"/>
+                <polyline points="14 2 14 8 20 8"/>
+                <line x1="8" y1="13" x2="16" y2="13"/>
+                <line x1="8" y1="17" x2="13" y2="17"/>
+              </svg>
+            </div>
+            <div>
+              <h3>Block Page Editor</h3>
+              <p>Click any heading, paragraph, checklist, callout, code block, or table to edit live.</p>
+            </div>
+          </div>
+
+          <div class="hero-feature-card">
+            <div class="hero-feature-icon">
+              <svg class="svg-icon" viewBox="0 0 24 24" aria-hidden="true">
+                <rect x="3" y="3" width="18" height="18" rx="2"/>
+                <path d="M3 9h18"/>
+                <path d="M9 21V9"/>
+              </svg>
+            </div>
+            <div>
+              <h3>Relational Databases</h3>
+              <p>Switch seamlessly between Table, Kanban Board, and Calendar views with live filters.</p>
+            </div>
+          </div>
+
+          <div class="hero-feature-card">
+            <div class="hero-feature-icon">
+              <svg class="svg-icon" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M3 3v18h18"/>
+                <path d="m19 9-5 5-4-4-3 3"/>
+              </svg>
+            </div>
+            <div>
+              <h3>Projects &amp; Tickets</h3>
+              <p>Track milestone progress bars that update automatically as tickets move to Done.</p>
+            </div>
+          </div>
+
+          <div class="hero-feature-card">
+            <div class="hero-feature-icon">
+              <svg class="svg-icon" viewBox="0 0 24 24" aria-hidden="true">
+                <circle cx="11" cy="11" r="8"/>
+                <path d="m21 21-4.3-4.3"/>
+              </svg>
+            </div>
+            <div>
+              <h3>Instant Cmd+K Search</h3>
+              <p>Jump straight to any page, feature row, or ticket from anywhere in the workspace.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section aria-label="Sign in to workspace">
+        <div class="login-card">
+          <div class="login-card-header">
+            <img src="brand/veyra-mark.svg" alt="Veyra Mark" class="login-mark" />
+            <div>
+              <h2>Sign in to Workspace</h2>
+              <p>Enter your demo credentials to open Demo Workspace</p>
+            </div>
+          </div>
+
+          <form id="login-form" novalidate>
+            <div class="form-group">
+              <label for="login-email" class="form-label">Email address</label>
+              <input
+                id="login-email"
+                name="email"
+                type="email"
+                class="form-input"
+                placeholder="demo@veyra.local"
+                autocomplete="username"
+                required
+              />
+            </div>
+
+            <div class="form-group">
+              <label for="login-password" class="form-label">Password</label>
+              <input
+                id="login-password"
+                name="password"
+                type="password"
+                class="form-input"
+                placeholder="••••••••••••"
+                autocomplete="current-password"
+                required
+              />
+            </div>
+
+            <div id="login-error" class="login-error hidden" role="alert">
+              <svg class="svg-icon svg-icon-sm" viewBox="0 0 24 24" aria-hidden="true">
+                <circle cx="12" cy="12" r="10"/>
+                <line x1="12" y1="8" x2="12" y2="12"/>
+                <line x1="12" y1="16" x2="12.01" y2="16"/>
+              </svg>
+              <span id="login-error-text">Invalid email or password.</span>
+            </div>
+
+            <button type="submit" class="btn btn-primary login-submit">
+              <span>Sign In to Workspace</span>
+              <svg class="svg-icon svg-icon-sm" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M5 12h14"/>
+                <path d="m12 5 7 7-7 7"/>
+              </svg>
+            </button>
+          </form>
+
+          <div class="demo-helper">
+            <div class="demo-helper-top">
+              <span class="demo-helper-title">Demo Credentials</span>
+              <button id="fill-demo-btn" type="button" class="btn btn-secondary btn-sm">
+                <svg class="svg-icon svg-icon-sm" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275L12 3Z"/>
+                </svg>
+                <span>Fill Demo Credentials</span>
+              </button>
+            </div>
+
+            <div class="demo-cred-row">
+              <span class="demo-cred-chip">demo@veyra.local</span>
+              <span class="demo-cred-chip">password123</span>
+            </div>
+
+            <div class="seeded-accounts-label">Or click a seeded team account to prefill:</div>
+            <div id="seeded-accounts" class="seeded-accounts"></div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- ====================================================================
+       INTERACTIVE WORKSPACE VIEW
+       ==================================================================== -->
+  <div id="workspace-view" class="workspace-shell hidden">
+    <div id="sidebar-backdrop" class="sidebar-backdrop"></div>
+
+    <aside id="sidebar" class="sidebar" aria-label="Workspace navigation">
+      <div class="sidebar-header">
+        <div class="workspace-brand-row">
+          <div class="workspace-brand">
+            <img src="brand/veyra-mark.svg" alt="Veyra" />
+            <span class="workspace-title">Demo Workspace</span>
+          </div>
+          <span class="pill pill-purple" id="sidebar-role-badge">OWNER</span>
+        </div>
+
+        <div class="user-badge-card">
+          <div class="avatar" id="sidebar-user-avatar">DU</div>
+          <div class="user-badge-info">
+            <div class="user-badge-name" id="sidebar-user-name">Demo User</div>
+            <div class="user-badge-email" id="sidebar-user-email">demo@veyra.local</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="sidebar-search-wrap">
+        <button id="open-search-btn" class="sidebar-search-btn" type="button">
+          <span class="sidebar-search-left">
+            <svg class="svg-icon svg-icon-sm" viewBox="0 0 24 24" aria-hidden="true">
+              <circle cx="11" cy="11" r="8"/>
+              <path d="m21 21-4.3-4.3"/>
+            </svg>
+            <span>Quick Search</span>
+          </span>
+          <span class="kbd">⌘K</span>
+        </button>
+      </div>
+
+      <nav class="sidebar-nav">
+        <div class="nav-section" id="favorites-section">
+          <div class="nav-section-header">
+            <span>Favorites</span>
+          </div>
+          <div id="favorites-list"></div>
+        </div>
+
+        <div class="nav-section">
+          <div class="nav-section-header">
+            <span>Pages</span>
+            <button id="new-page-btn" class="nav-add-btn" type="button" title="Create new page">
+              <svg class="svg-icon svg-icon-sm" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M12 5v14"/>
+                <path d="M5 12h14"/>
+              </svg>
+            </button>
+          </div>
+          <div id="pages-tree"></div>
+        </div>
+
+        <div class="nav-section">
+          <div class="nav-section-header">
+            <span>Workspace Views</span>
+          </div>
+          <button id="nav-database-btn" class="nav-item" type="button">
+            <svg class="svg-icon svg-icon-sm" viewBox="0 0 24 24" aria-hidden="true">
+              <ellipse cx="12" cy="5" rx="9" ry="3"/>
+              <path d="M3 5v14c0 1.66 4.03 3 9 3s9-1.34 9-3V5"/>
+              <path d="M3 12c0 1.66 4.03 3 9 3s9-1.34 9-3"/>
+            </svg>
+            <span class="nav-item-label">Feature Tracker</span>
+          </button>
+          <button id="nav-projects-btn" class="nav-item" type="button">
+            <svg class="svg-icon svg-icon-sm" viewBox="0 0 24 24" aria-hidden="true">
+              <rect x="3" y="3" width="7" height="7" rx="1"/>
+              <rect x="14" y="3" width="7" height="7" rx="1"/>
+              <rect x="14" y="14" width="7" height="7" rx="1"/>
+              <rect x="3" y="14" width="7" height="7" rx="1"/>
+            </svg>
+            <span class="nav-item-label">Projects &amp; Tickets</span>
+          </button>
+        </div>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="sidebar-toggles">
+          <button id="ws-theme-btn" class="toggle-chip" type="button" title="Toggle Light/Dark mode">
+            <svg class="svg-icon svg-icon-sm" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>
+            </svg>
+            <span class="theme-label">Dark</span>
+          </button>
+          <button id="ws-accent-btn" class="toggle-chip" type="button" title="Toggle Violet/Mint accent">
+            <span class="accent-swatch"></span>
+            <span class="accent-label">Violet</span>
+          </button>
+        </div>
+        <button id="signout-btn" class="signout-btn" type="button">
+          <svg class="svg-icon svg-icon-sm" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/>
+            <polyline points="16 17 21 12 16 7"/>
+            <line x1="21" y1="12" x2="9" y2="12"/>
+          </svg>
+          <span>Sign Out</span>
+        </button>
+      </div>
+    </aside>
+
+    <div class="main-area">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button id="mobile-menu-btn" class="icon-btn mobile-menu-btn" type="button" aria-label="Toggle sidebar">
+            <svg class="svg-icon" viewBox="0 0 24 24" aria-hidden="true">
+              <line x1="3" y1="6" x2="21" y2="6"/>
+              <line x1="3" y1="12" x2="21" y2="12"/>
+              <line x1="3" y1="18" x2="21" y2="18"/>
+            </svg>
+          </button>
+          <div class="breadcrumbs" id="topbar-breadcrumbs"></div>
+        </div>
+
+        <div class="topbar-right">
+          <div class="save-indicator" id="save-indicator">
+            <span class="save-dot"></span>
+            <span>Saved locally</span>
+          </div>
+          <button id="favorite-toggle-btn" class="icon-btn hidden" type="button" title="Toggle Favorite">
+            <svg class="svg-icon" viewBox="0 0 24 24" aria-hidden="true">
+              <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>
+            </svg>
+          </button>
+          <button id="reset-demo-btn" class="btn btn-ghost btn-sm" type="button" title="Reset all session edits back to defaults">
+            <svg class="svg-icon svg-icon-sm" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/>
+              <path d="M3 3v5h5"/>
+            </svg>
+            <span>Reset</span>
+          </button>
+        </div>
+      </header>
+
+      <main class="view-scroll" id="workspace-main"></main>
+    </div>
+  </div>
+
+  <!-- ====================================================================
+       QUICK SEARCH MODAL (Cmd+K)
+       ==================================================================== -->
+  <div id="cmd-modal-backdrop" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-label="Quick Search">
+    <div class="cmd-modal">
+      <div class="cmd-input-row">
+        <svg class="svg-icon" viewBox="0 0 24 24" aria-hidden="true">
+          <circle cx="11" cy="11" r="8"/>
+          <path d="m21 21-4.3-4.3"/>
+        </svg>
+        <input id="cmd-input" class="cmd-input" type="text" placeholder="Search pages, features, tickets..." autocomplete="off" />
+        <span class="kbd">ESC</span>
+      </div>
+      <div id="cmd-results" class="cmd-results"></div>
+    </div>
+  </div>
+
+  <!-- Toast notification -->
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
