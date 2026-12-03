@@ -1718,6 +1718,10 @@ export function computeProgress(done: number, total: number): number {
     });
 
     document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && !document.getElementById("solana-modal").classList.contains("hidden")) {
+        closeSolanaModal();
+        return;
+      }
       if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
         if (!state.user) return;
         e.preventDefault();
@@ -1752,10 +1756,149 @@ export function computeProgress(done: number, total: number): number {
   }
 
   /* ------------------------------------------------------------------------
+     SOLANA SPONSORSHIP & CONTRIBUTION VERIFICATION MODAL
+     ------------------------------------------------------------------------ */
+  const SOLANA_WALLET = "3HvUMCUSSHEdtA35UuD4J7mbgpTxJ7LgT2X7GfdzvBdm";
+  const GITHUB_ISSUES_NEW = "https://github.com/annoris/veyra/issues/new";
+
+  function openSolanaModal() {
+    closeMobileSidebar();
+    const modal = document.getElementById("solana-modal");
+    if (!modal) return;
+    modal.classList.remove("hidden");
+    const closeBtn = document.getElementById("solana-modal-close");
+    if (closeBtn) closeBtn.focus();
+  }
+
+  function closeSolanaModal() {
+    const modal = document.getElementById("solana-modal");
+    if (!modal) return;
+    modal.classList.add("hidden");
+  }
+
+  function normalizeSolanaSignature(raw) {
+    if (!raw) return "";
+    let cleaned = raw.trim();
+    cleaned = cleaned.replace(/^https?:\/\/(www\.)?(solscan\.io|explorer\.solana\.com|solana\.fm)\/tx\//i, "");
+    cleaned = cleaned.split(/[?#/\s]/)[0] || "";
+    return cleaned.trim();
+  }
+
+  function initSolanaModal() {
+    const modal = document.getElementById("solana-modal");
+    if (!modal) return;
+
+    document.querySelectorAll("[data-open-solana]").forEach((btn) => {
+      btn.addEventListener("click", openSolanaModal);
+    });
+
+    document.getElementById("solana-modal-close").addEventListener("click", closeSolanaModal);
+    modal.addEventListener("click", (e) => {
+      if (e.target === modal) closeSolanaModal();
+    });
+
+    // Copy Address button
+    const copyBtn = document.getElementById("sol-copy-btn");
+    let copyTimer = null;
+    copyBtn.addEventListener("click", () => {
+      const finishCopy = () => {
+        copyBtn.textContent = "COPIED ✓";
+        copyBtn.classList.add("copied");
+        showToast("Solana wallet address copied");
+        clearTimeout(copyTimer);
+        copyTimer = setTimeout(() => {
+          copyBtn.textContent = "COPY ADDRESS";
+          copyBtn.classList.remove("copied");
+        }, 2200);
+      };
+
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(SOLANA_WALLET).then(finishCopy).catch(() => {
+          fallbackCopy(SOLANA_WALLET);
+          finishCopy();
+        });
+      } else {
+        fallbackCopy(SOLANA_WALLET);
+        finishCopy();
+      }
+    });
+
+    function fallbackCopy(text) {
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand("copy");
+      } catch {
+        // Ignore
+      }
+      document.body.removeChild(ta);
+    }
+
+    // Live Tx Signature Normalization & Preview
+    const txInput = document.getElementById("sol-tx-input");
+    const ghInput = document.getElementById("sol-github-input");
+    const previewWrap = document.getElementById("sol-tx-preview");
+    const previewLink = document.getElementById("sol-tx-preview-link");
+    const errorEl = document.getElementById("sol-proof-error");
+
+    txInput.addEventListener("input", () => {
+      errorEl.classList.add("hidden");
+      const sig = normalizeSolanaSignature(txInput.value);
+      if (sig.length >= 20 && /^[1-9A-HJ-NP-Za-km-z]+$/.test(sig)) {
+        const url = `https://solscan.io/tx/${sig}`;
+        previewLink.href = url;
+        previewLink.textContent = url;
+        previewWrap.classList.remove("hidden");
+      } else {
+        previewWrap.classList.add("hidden");
+      }
+    });
+
+    // Submit Contribution Proof -> Pre-filled GitHub Issue
+    document.getElementById("sol-proof-form").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const sig = normalizeSolanaSignature(txInput.value);
+      if (!sig || sig.length < 32 || !/^[1-9A-HJ-NP-Za-km-z]+$/.test(sig)) {
+        errorEl.textContent = "Please paste a valid Solana transaction signature or Solscan tx URL.";
+        errorEl.classList.remove("hidden");
+        txInput.focus();
+        return;
+      }
+
+      errorEl.classList.add("hidden");
+      const ghUser = ghInput.value.trim().replace(/^@/, "");
+      const solscanTxUrl = `https://solscan.io/tx/${sig}`;
+      const issueTitle = ghUser
+        ? `Solana Sponsorship Proof — @${ghUser}`
+        : `Solana Sponsorship Proof — ${sig.slice(0, 12)}...`;
+
+      const issueBody = [
+        "### Veyra Solana Contribution Verification",
+        "",
+        `- **GitHub Username:** ${ghUser ? `@${ghUser}` : "_Not provided_"}`,
+        `- **Official Wallet:** \`${SOLANA_WALLET}\``,
+        `- **Transaction Signature:** \`${sig}\``,
+        `- **Solscan Link:** ${solscanTxUrl}`,
+        "",
+        "_Submitted via the Veyra interactive workspace demo._",
+      ].join("\n");
+
+      const issueUrl = `${GITHUB_ISSUES_NEW}?title=${encodeURIComponent(issueTitle)}&body=${encodeURIComponent(issueBody)}`;
+      window.open(issueUrl, "_blank", "noopener,noreferrer");
+      showToast("Opened pre-filled GitHub verification issue");
+    });
+  }
+
+  /* ------------------------------------------------------------------------
      Initialize
      ------------------------------------------------------------------------ */
   applyAppearance();
   initLanding();
   bindGlobalEvents();
+  initSolanaModal();
   renderApp();
 })();
